@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  
+  --color-vylu-900: #0A1B4D;
+  --color-vylu-800: #142C80;
+  --color-vylu-700: #1D3EB3;
+  --color-vylu-600: #264DE6;
+  --color-vylu-500: #2E5BFF;
+  --color-vylu-400: #587CFF;
+  --color-vylu-300: #829DFF;
+  --color-vylu-200: #ACBEFF;
+  --color-vylu-100: #D6DFFF;
+
+  --color-destructive-foreground: oklch(1 0 0);
+  --color-color-destructive-foreground: var(--color-destructive-foreground);
+}
+
+:root {
+  --destructive-foreground: oklch(1 0 0);
+}
+
+.dark {
+  --destructive-foreground: oklch(1 0 0);
+}
+
+@layer base {
+  :root {
+    --black: #000000;
+    --background: 0 0% 0%;
+    --foreground: 0 0% 100%;
+    --card: 0 0% 3%;
+    --card-foreground: 0 0% 100%;
+    --popover: 0 0% 3%;
+    --popover-foreground: 0 0% 100%;
+    --primary: 200 100% 42%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 200 100% 10%;
+    --secondary-foreground: 0 0% 100%;
+    --muted: 200 100% 5%;
+    --muted-foreground: 0 0% 60%;
+    --accent: 200 100% 15%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 200 100% 20%;
+    --input: 200 100% 20%;
+    --ring: 200 100% 42%;
+    --radius: 0.5rem;
+  }
+  body {
+    @apply bg-[#02040a] text-white antialiased selection:bg-vylu-500/30 overflow-x-hidden touch-pan-y;
+  }
+}
+
+@layer utilities {
+  .scrollbar-hide::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-hide {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+
+  .text-glow {
+    text-shadow: 0 0 20px rgba(46, 91, 255, 0.5);
+  }
+  
+  .bg-grid {
+    background-image: radial-gradient(circle at 2px 2px, rgba(46, 91, 255, 0.2) 1px, transparent 0);
+    background-size: 40px 40px;
+  }
+}
